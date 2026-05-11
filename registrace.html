@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrace - Nexoria</title>
+  <meta name="description" content="Zaregistrujte svou školu nebo se přihlaste jako student do soutěží Nexoria.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">Nexoria</a>
+      <button class="navbar-toggle" id="mobile-menu-btn" aria-label="Menu">
+        <i data-lucide="menu"></i>
+      </button>
+      <ul class="navbar-nav" id="nav-links">
+        <li><a href="o-nas.html" class="nav-link">O nás</a></li>
+        <li><a href="souteze.html" class="nav-link">Soutěže</a></li>
+        <li><a href="vysledky.html" class="nav-link">Výsledky</a></li>
+        <li><a href="partneri.html" class="nav-link">Partneři</a></li>
+        <li><a href="registrace.html" class="btn btn-primary">Registrovat se</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="page-header-bg"></div>
+      <div class="container">
+        <h1 class="page-title anim-heading">Registrace</h1>
+        <p class="section-subtitle anim-heading">Připojte se k tisícům studentů z celé České republiky. Vyberte, zda registrujete školu, nebo se přihlašujete jako jednotlivec.</p>
+      </div>
+    </header>
+
+    <section class="registration-section">
+      <div class="container">
+        
+        <div class="form-tabs" id="registration-tabs">
+          <button class="tab-btn active" data-tab="school-form">Škola</button>
+          <button class="tab-btn" data-tab="student-form">Student</button>
+        </div>
+
+        <div class="registration-form-container glass-card anim">
+          
+          <!-- School Form -->
+          <form id="school-form" class="registration-form active" novalidate>
+            <div class="success-message" id="school-success">
+              Vaše registrace byla úspěšně odeslána. Brzy vás budeme kontaktovat.
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="school-name">Název školy</label>
+              <input type="text" id="school-name" class="form-control" placeholder="Gymnázium a SOŠ..." required>
+              <div class="error-message">Toto pole je povinné.</div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="school-ico">IČO</label>
+                <input type="text" id="school-ico" class="form-control" placeholder="12345678" required>
+                <div class="error-message">Toto pole je povinné.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="school-region">Kraj</label>
+                <select id="school-region" class="form-control" required>
+                  <option value="" disabled selected>Vyberte kraj</option>
+                  <option value="pha">Hlavní město Praha</option>
+                  <option value="stc">Středočeský kraj</option>
+                  <option value="jhc">Jihočeský kraj</option>
+                  <option value="plz">Plzeňský kraj</option>
+                  <option value="kvo">Karlovarský kraj</option>
+                  <option value="ulk">Ústecký kraj</option>
+                  <option value="lbk">Liberecký kraj</option>
+                  <option value="hkk">Královéhradecký kraj</option>
+                  <option value="pak">Pardubický kraj</option>
+                  <option value="vys">Kraj Vysočina</option>
+                  <option value="jhm">Jihomoravský kraj</option>
+                  <option value="olk">Olomoucký kraj</option>
+                  <option value="zlk">Zlínský kraj</option>
+                  <option value="msk">Moravskoslezský kraj</option>
+                </select>
+                <div class="error-message">Vyberte kraj.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="school-city">Město</label>
+              <input type="text" id="school-city" class="form-control" placeholder="Praha" required>
+              <div class="error-message">Toto pole je povinné.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="school-contact">Kontaktní osoba</label>
+              <input type="text" id="school-contact" class="form-control" placeholder="Mgr. Jan Novák" required>
+              <div class="error-message">Toto pole je povinné.</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="school-email">E-mail</label>
+                <input type="email" id="school-email" class="form-control" placeholder="jan.novak@skola.cz" required>
+                <div class="error-message">Zadejte platný e-mail.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="school-phone">Telefon</label>
+                <input type="tel" id="school-phone" class="form-control" placeholder="+420 123 456 789" required>
+                <div class="error-message">Toto pole je povinné.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="school-competition">Vybrat soutěž</label>
+              <select id="school-competition" class="form-control" required>
+                <option value="" disabled selected>Zvolte soutěž pro registraci</option>
+                <option value="math">Matematická olympiáda Nexoria 2026</option>
+                <option value="it">Algoritmizační výzva: CodeSprint</option>
+                <option value="design">Design Hackathon 2026</option>
+                <option value="physics">Fyzikální experiment: Energie zítřka</option>
+                <option value="english">English Debate Cup</option>
+              </select>
+              <div class="error-message">Vyberte soutěž.</div>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="school-gdpr" required>
+              <label for="school-gdpr" class="checkbox-label">Souhlasím se zpracováním osobních údajů pro účely organizace soutěže dle platných podmínek.</label>
+            </div>
+            <div class="error-message" id="school-gdpr-error" style="margin-top:-20px; margin-bottom: 24px;">Musíte souhlasit se zpracováním údajů.</div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="font-size: 1.125rem; padding: 16px;">Odeslat přihlášku</button>
+          </form>
+
+          <!-- Student Form -->
+          <form id="student-form" class="registration-form" novalidate>
+            <div class="success-message" id="student-success">
+              Vaše registrace byla úspěšně odeslána. Informace jsme zaslali na váš e-mail.
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="student-firstname">Jméno</label>
+                <input type="text" id="student-firstname" class="form-control" placeholder="Jan" required>
+                <div class="error-message">Toto pole je povinné.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="student-lastname">Příjmení</label>
+                <input type="text" id="student-lastname" class="form-control" placeholder="Novák" required>
+                <div class="error-message">Toto pole je povinné.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="student-email">E-mail</label>
+              <input type="email" id="student-email" class="form-control" placeholder="jan.novak@email.cz" required>
+              <div class="error-message">Zadejte platný e-mail.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="student-school">Škola</label>
+              <input type="text" id="student-school" class="form-control" placeholder="Zadejte název vaší školy..." required>
+              <div class="error-message">Toto pole je povinné.</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="student-year">Ročník</label>
+                <select id="student-year" class="form-control" required>
+                  <option value="" disabled selected>Vyberte ročník</option>
+                  <option value="1">1. ročník SŠ</option>
+                  <option value="2">2. ročník SŠ</option>
+                  <option value="3">3. ročník SŠ</option>
+                  <option value="4">4. ročník SŠ</option>
+                </select>
+                <div class="error-message">Vyberte ročník.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="student-competition">Vybrat soutěž</label>
+                <select id="student-competition" class="form-control" required>
+                  <option value="" disabled selected>Zvolte soutěž</option>
+                  <option value="math">Matematická olympiáda Nexoria 2026</option>
+                  <option value="it">Algoritmizační výzva: CodeSprint</option>
+                  <option value="design">Design Hackathon 2026</option>
+                  <option value="physics">Fyzikální experiment: Energie zítřka</option>
+                  <option value="english">English Debate Cup</option>
+                </select>
+                <div class="error-message">Vyberte soutěž.</div>
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="student-gdpr" required>
+              <label for="student-gdpr" class="checkbox-label">Souhlasím se zpracováním osobních údajů pro účely organizace soutěže dle platných podmínek.</label>
+            </div>
+            <div class="error-message" id="student-gdpr-error" style="margin-top:-20px; margin-bottom: 24px;">Musíte souhlasit se zpracováním údajů.</div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="font-size: 1.125rem; padding: 16px;">Odeslat přihlášku</button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="footer-brand">Nexoria</span>
+          <p class="footer-desc">Nexoria propojuje studenty a školy po celé ČR skrze vzdělávací soutěže a aktivity. Vzdělávání, které baví.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="#" class="social-link" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Rychlé odkazy</h4>
+          <ul class="footer-links">
+            <li><a href="o-nas.html" class="footer-link">O nás</a></li>
+            <li><a href="souteze.html" class="footer-link">Soutěže</a></li>
+            <li><a href="vysledky.html" class="footer-link">Výsledky</a></li>
+            <li><a href="partneri.html" class="footer-link">Partneři</a></li>
+            <li><a href="registrace.html" class="footer-link">Registrace</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Kontakt</h4>
+          <ul class="footer-links">
+            <li class="footer-link"><i data-lucide="mail" width="16" style="display:inline; margin-right:8px; vertical-align:-3px;"></i> info@nexoria.cz</li>
+            <li class="footer-link"><i data-lucide="phone" width="16" style="display:inline; margin-right:8px; vertical-align:-3px;"></i> +420 123 456 789</li>
+            <li class="footer-link"><i data-lucide="map-pin" width="16" style="display:inline; margin-right:8px; vertical-align:-3px;"></i> Praha, Česká republika</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Nexoria. Všechna práva vyhrazena.
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
